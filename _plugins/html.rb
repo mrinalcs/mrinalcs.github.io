@@ -26,6 +26,7 @@
          
       # Remove trailing spaces before self-closing tag (/>)
       # content.gsub!(/\s\/>/, '>') # issue:  void elements like <meta> or <input> don't need />, so stripping it is harmless for them. Inside an <svg>, however, the browser switches to XML-style foreign content parsing where <path />, <rect />, and <circle /> must be self-closed (/>) or explicitly closed (</path>).
+      content.gsub!(/(<(?:area|base|br|embed|hr|img|input|link|meta|param|source)\b[^>]*?)\s*\/>/i, '\1>')
 
        # Remove all empty spaces between HTML tags
        #content.gsub!(/>[[:space:]]+</, '><')
@@ -38,6 +39,7 @@
        
       # Remove multiple line gaps
       content.gsub!(/\n{2,}/, "\n")
+      content.gsub!(/^[[:space:]]*[\r\n]+/, '')
 
       end
 
